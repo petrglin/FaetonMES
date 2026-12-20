@@ -31,7 +31,8 @@ export async function sendTelegramSupportMessage(form: FormData) {
   ].filter(Boolean).join("\n");
   const text = ["Сообщение с сайта FaetonMES", details, message.trim()].join("\n\n");
   try {
-    const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    const base = process.env.TELEGRAM_PROXY_URL || "https://api.telegram.org";
+    const response = await fetch(`${base}/bot${token}/sendMessage`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ chat_id: chatId, text, link_preview_options: { is_disabled: true } }),
